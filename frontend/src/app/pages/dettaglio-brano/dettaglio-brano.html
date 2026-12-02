@@ -1,0 +1,10 @@
+@if (errore()) {
+  <p>{{ errore() }}</p>
+} @else if (brano(); as b) {
+  <h2>{{ b.nome }}</h2>
+  <p>Durata: {{ b.durata_min | number:'1.0-2' }} min</p>
+  <p>Secondi: {{ b.secondi }}</p>
+} @else {
+  <p>Caricamento…</p>
+}
+<a routerLink="/">Torna alla lista</a>

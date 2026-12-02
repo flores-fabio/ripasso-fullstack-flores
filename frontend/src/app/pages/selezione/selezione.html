@@ -1,0 +1,19 @@
+<h2>La tua playlist</h2>
+@for (b of selezione.brani(); track b.id) {
+  <p>
+    {{ b.nome }} - {{ b.durata_min | number:'1.0-2' }} min
+    <button (click)="selezione.rimuovi(b.id)">Togli</button>
+  </p>
+} @empty {
+  <p>Nessun brano scelto</p>
+}
+<p>Totale: {{ selezione.totale() | number:'1.0-2' }} min</p>
+
+<input [(ngModel)]="utente" placeholder="Nome utente">
+<button (click)="salva()"
+        [disabled]="!utente() || selezione.brani().length === 0">
+  Salva playlist
+</button>
+
+@if (messaggio()) { <p>{{ messaggio() }}</p> }
+@if (errore()) { <p>{{ errore() }}</p> }
