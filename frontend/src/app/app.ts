@@ -1,8 +1,8 @@
 import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { ListaBrani } from './pages/lista-brani/lista-brani';
 
 @Component({
-  imports: [RouterOutlet],
+  imports: [ListaBrani],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',
