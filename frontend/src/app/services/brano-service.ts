@@ -11,6 +11,9 @@ export class BranoService {
   getBrani(): Observable<Brano[]> {
     return this.http.get<Brano[]>(this.url);
   }
-  // getBrano(id) lo aggiungerai nella sezione 7,
-  // creaPlaylist(...) nella sezione 8
+
+  getBrano(id: number): Observable<Brano> {
+    return this.http.get<Brano>(`${this.url}/${id}`);
+  }
+  // creaPlaylist(...) lo aggiungerai nella sezione 8
 }
