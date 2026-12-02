@@ -15,5 +15,8 @@ export class BranoService {
   getBrano(id: number): Observable<Brano> {
     return this.http.get<Brano>(`${this.url}/${id}`);
   }
-  // creaPlaylist(...) lo aggiungerai nella sezione 8
+
+  creaPlaylist(utente: string, totale: number, brani: number[]): Observable<{ id: number }> {
+    return this.http.post<{ id: number }>('/api/playlist', { utente, totale, brani });
+  }
 }
